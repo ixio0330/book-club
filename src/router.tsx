@@ -2,6 +2,7 @@ import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/re
 import App from './App';
 import { MoneyBook } from './pages/MoneyBook';
 import { DoItBook } from './pages/DoItBook';
+import { LifeBook } from './pages/LifeBook';
 
 // 1. Root Route
 const rootRoute = createRootRoute({
@@ -39,8 +40,18 @@ const doItBookRoute = createRoute({
   component: DoItBook,
 });
 
-// 5. Route Tree
-const routeTree = rootRoute.addChildren([indexRoute, moneyBookRoute, doItBookRoute]);
+// 5. LifeBook Route
+const lifeBookRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/life',
+  validateSearch: (search: Record<string, unknown>): SlideSearch => {
+    return { slide: Number(search?.slide ?? 0) };
+  },
+  component: LifeBook,
+});
+
+// 6. Route Tree
+const routeTree = rootRoute.addChildren([indexRoute, moneyBookRoute, doItBookRoute, lifeBookRoute]);
 
 // 6. Router Instance
 export const router = createRouter({ routeTree });

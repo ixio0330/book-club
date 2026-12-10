@@ -9,4 +9,9 @@ export const BOOKS = [
     title: "돈의 심리학",
     coverUrl: "/cover/money.webp",
   },
+  {
+    id: "life",
+    title: "사람은 무엇으로 사는가",
+    coverUrl: "/cover/life.jpg",
+  },
 ];
